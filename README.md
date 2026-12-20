@@ -114,3 +114,5 @@ python skydive_cracked\build_exe.py      # 一次构建两版
 ## 贡献者
 
 - **DeepSeek**：AI 辅助贡献。
+- **GitHub Copilot**：AI 辅助贡献。
+- **HY4**：AI 辅助贡献。
