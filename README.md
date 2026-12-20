@@ -110,3 +110,7 @@ python skydive_cracked\build_exe.py      # 一次构建两版
 - 免费视觉模型（OpenRouter free / Gemini 免费层 Pro 类）上游常 503/429，稳定性差；要稳用付费视觉模型或本地 Ollama。
 - 版本上的 `gemini-2.5-flash/-lite/-pro` 已对新技术用户下线，改用 `*-latest` 别名。
 - 曾有中文乱码问题：SSE 响应无 charset 时 requests 误用 Latin-1 解码，已在 `stream_gemini.py` 改为按字节 UTF-8 解码。
+
+## 贡献者
+
+- **DeepSeek**：AI 辅助贡献。
