@@ -3,17 +3,12 @@
 自制开源版 OpenAI Skydive 风格的桌面 Computer Use Agent：看屏幕、操控鼠标键盘、带动画覆盖层、模型可切换。共两个版本，界面完全相同，只是**模型调用方式不同**。
 
 ```
-default-workspace/
+您下载到的目录/
 ├── skydive_cracked/     ← 旧版：通用 OpenAI 兼容 API（OpenAI/DeepSeek/OpenRouter/Qwen/Ollama…）
 ├── skydive_stream/      ← 新版：Gemini 原生 SSE 流式
 └── README.md            ← 本文件
 ```
 
-桌面还有两个已打包的 exe 目录（可直接双击）：
-```
-C:\Users\Administrator\Desktop\SkydiveNative\SkydiveNative.exe
-C:\Users\Administrator\Desktop\SkydiveStream\SkydiveStream.exe
-```
 
 ---
 
@@ -56,21 +51,13 @@ C:\Users\Administrator\Desktop\SkydiveStream\SkydiveStream.exe
 
 ## 三、密钥现状（重要）
 
-| 位置 | 密钥状态 |
-|---|---|
-| 桌面 `SkydiveNative\config.json` | 已清空（全部 `api_key: ""`） |
-| 桌面 `SkydiveStream\config.json` | 已清空 |
-| `skydive_stream/config.json` 及 dist | 已清空，改用环境变量 |
-| `skydive_cracked/config.json` 及 dist | **仍含 5 个密钥**（4×OpenRouter + 1×Gemini），本地自用，别外传 |
-
 **新版怎么给密钥**：运行前设环境变量，程序不写盘：
 ```
 setx GEMINI_API_KEY "你的key"
 ```
 （setx 后需重开终端/重新登录；或临时在托盘 ⚙ 设置里填，也不会写回 config）
 
-**旧版怎么给密钥**：托盘 ⚙ → 模型设置 → 填入对应预设的 API Key → 保存。桌面那份已清空，需重新填；工作区那份还留着可直接用。
-
+**旧版怎么给密钥**：托盘 ⚙ → 模型设置 → 填入对应预设的 API Key → 保存。
 ---
 
 ## 四、运行方式
@@ -89,15 +76,10 @@ python skydive_cracked\build_exe.py      # 一次构建两版
 ```
 产物在各自的 `dist\SkydiveNative\`、`dist\SkydiveStream\`。
 
----
-
-## 五、托盘图标必须放在桌面运行
-
-工作区目录 `Documents\deepseek-harness\...` 带 **Low 完整性标签**，从那里启动的 exe 也是 Low 完整性，Windows 会拒绝注册托盘图标（托盘不显示）。**把整个 exe 目录复制到桌面再运行**即可正常显示托盘（已验证）。`_internal\` 目录不能删，要和 exe 放一起。
 
 ---
 
-## 六、两版文件结构
+## 五、两版文件结构
 
 **旧版 `skydive_cracked/`**
 - `main.py` —— 主程序：agent 循环、Esc 急停、动画执行器、托盘、模型切换
@@ -122,7 +104,7 @@ python skydive_cracked\build_exe.py      # 一次构建两版
 
 ---
 
-## 七、已知限制
+## 六、已知限制
 
 - 仅 Windows（依赖 Win32 API）、单显示器。
 - 免费视觉模型（OpenRouter free / Gemini 免费层 Pro 类）上游常 503/429，稳定性差；要稳用付费视觉模型或本地 Ollama。
