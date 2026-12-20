@@ -1,3 +1,10 @@
+## 贡献者
+
+- **GitHub Copilot**：AI 辅助贡献（用户界面显示的路由标签：`gpt6luna`；此标签为用户所见，未独立核实）。
+- **HY4**：AI 辅助贡献。
+- **DeepSeek v4.1-1214-flash**：AI 辅助贡献。
+
+---
 # Skydive Native —— 两版总览
 
 自制开源版 OpenAI Skydive 风格的桌面 Computer Use Agent：看屏幕、操控鼠标键盘、带动画覆盖层、模型可切换。共两个版本，界面完全相同，只是**模型调用方式不同**。
@@ -111,8 +118,3 @@ python skydive_cracked\build_exe.py      # 一次构建两版
 - 版本上的 `gemini-2.5-flash/-lite/-pro` 已对新技术用户下线，改用 `*-latest` 别名。
 - 曾有中文乱码问题：SSE 响应无 charset 时 requests 误用 Latin-1 解码，已在 `stream_gemini.py` 改为按字节 UTF-8 解码。
 
-## 贡献者
-
-- **DeepSeek**：AI 辅助贡献。
-- **GitHub Copilot**：AI 辅助贡献。
-- **HY4**：AI 辅助贡献。
